@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech Automotriz | Plataforma Integral de Formación Mecatrónica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS BASE --- */
+        body {
+            font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background-color: #e8eaf6; /* Fondo más claro y frío */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* PALETA DE COLORES: #0f3460 (Azul Principal), #16213e (Azul Noche), #e94560 (Rojo Acento), #8c9eff (Azul Claro) */
+
+        /* --- HEADER Y NAV --- */
+        header {
+            background: linear-gradient(135deg, #0f3460, #16213e);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        header img {
+            width: 120px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background-color: #16213e;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            padding: 18px 20px;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background-color: #e94560;
+            box-shadow: inset 0 -3px 0 #8c9eff;
+        }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+        
+        section {
+            padding: 60px 30px;
+            margin-top: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            color: #0f3460;
+            border-bottom: 4px solid #e94560;
+            padding-bottom: 10px;
+            margin-bottom: 40px;
+            font-size: 2.2em;
+        }
+
+        h3 {
+            color: #e94560;
+            margin-top: 35px;
+            font-size: 1.5em;
+        }
+
+        /* --- BOTONES Y LINKS --- */
+        .btn {
+            background-color: #e94560;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background-color: #ff6b81;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 10px rgba(233, 69, 96, 0.4);
+        }
+
+        .link-externo {
+            color: #0f3460;
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 2px dashed #8c9eff;
+            transition: color 0.3s;
+        }
+
+        .link-externo:hover {
+            color: #e94560;
+        }
+
+        /* --- GRID DE CURSOS (FLEXBOX) --- */
+        .cursos-contenedor {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .curso {
+            flex: 1 1 350px;
+            min-width: 300px;
+            background-color: #fafafa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 6px solid #e94560;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.4s ease-out;
+        }
+
+        .curso:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .curso img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        /* --- NUEVOS COMPONENTES: FORO/CARRERAS --- */
+
+        /* Grid para la sección de Carreras/Herramientas */
+        .grid-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .carrera-card {
+            background-color: #f0f4ff; /* Azul claro para módulos */
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #8c9eff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: background-color 0.3s;
+        }
+        
+        .carrera-card:hover {
+            background-color: #e8eaf6;
+        }
+
+        /* Estilo para FAQ (Acordeón simple) */
+        .faq-item {
+            border-bottom: 1px solid #ccc;
+            padding: 15px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item strong {
+            display: block;
+            color: #0f3460;
+        }
+        
+        .faq-answer {
+            padding: 10px 0 0 20px;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        /* --- MULTIMEDIA Y FORMULARIO --- */
+        iframe {
+            width: 100%;
+            height: 500px;
+            border-radius: 10px;
+            border: 4px solid #0f3460;
+            margin-bottom: 30px;
+        }
+
+        #contacto form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        #contacto label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #0f3460;
+        }
+        
+        #contacto input, #contacto select, #contacto textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        
+        #contacto input:focus, #contacto select:focus, #contacto textarea:focus {
+            border-color: #e94560;
+            outline: none;
+        }
+
+        #contacto .full-width {
+            grid-column: 1 / 3; /* Ocupa ambas columnas */
+        }
+        
+        /* PIE DE PÁGINA */
+        footer {
+            background-color: #16213e;
+            color: #fff;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        /* --- RESPONSIVIDAD AVANZADA --- */
+        @media (max-width: 1000px) {
+            nav a {
+                padding: 15px 12px;
+            }
+        }
+        @media (max-width: 768px) {
+            nav a {
+                display: block;
+                border-top: 1px solid #0f3460;
+            }
+            #contacto form {
+                grid-template-columns: 1fr; /* Una sola columna en móvil */
+            }
+            #contacto .full-width {
+                grid-column: 1 / 1;
+            }
+            iframe {
+                height: 350px;
+            }
+            .grid-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://cdn-icons-png.flaticon.com/512/743/743007.png" alt="Logo EduTech">
+        <h1>EDU-TECH AUTOMOTRIZ 🚀</h1>
+        <p>Plataforma de Alto Rendimiento para la Mecatrónica del Futuro</p>
+    </header>
+
+    <nav aria-label="Navegación Principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#cursos">Cursos Avanzados</a>
+        <a href="#carreras">Carreras Profesionales</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="#faq">FAQ</a>
+        <a href="#foro">Foro</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <main>
+        <section id="inicio">
+            <h2>Transforma tu Taller en un Laboratorio de Diagnóstico</h2>
+            <p>
+                La industria automotriz evoluciona rápidamente. En **EduTech**, no solo te enseñamos a reparar, sino a **dominar la tecnología** que mueve los vehículos modernos. Nuestro enfoque es 100% en la electrónica, software y protocolos de comunicación.
+            </p>
+            <iframe src="https://www.youtube.com/embed/gLgS9W4S0u0" title="Video Introducción a la Mecatrónica Automotriz - Un día en un taller automotriz" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <a href="#cursos" class="btn">Explora Nuestros Programas Ahora</a>
+        </section>
+
+        <hr>
+
+        <section id="cursos">
+            <h2>📚 Módulos de Especialización</h2>
+            <p>Elige tu camino. Cada programa incluye material descargable, acceso a simuladores y soporte directo de instructores expertos.</p>
+
+            <div class="cursos-contenedor">
+                <article class="curso">
+                    <img src="https://cdn.pixabay.com/photo/2022/10/21/21/30/electric-car-7537330_1280.jpg" alt="Curso de Electromovilidad y Vehículos Híbridos">
+                    <h3>Módulo 1: Electromovilidad y Vehículos Híbridos</h3>
+                    <p>Diagnóstico de baterías de alto voltaje (HV), sistemas de regeneración y control de potencia en vehículos HEV y PHEV.</p>
+                    <ul>
+                        <li>Seguridad de Alto Voltaje (Norma SAE J1772)</li>
+                        <li>Gestión de la Batería (BMS)</li>
+                        <li>Inversores y Motores Eléctricos</li>
+                    </ul>
+                    <a href="#" class="btn" style="background-color: #0f3460;">Ver Detalles</a>
+                </article>
+
+                <article class="curso">
+                    <img src="https://images.unsplash.com/photo-1596541223130-5d31a73cb156?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Curso de Reprogramación y Tuning Avanzado">
+                    <h3>Módulo 2: Reprogramación y Tuning Avanzado</h3>
+                    <p>Edición de mapas (Stage 1, 2), *clonación de ECUs* y trabajo con sistemas **ADAS** (Sistemas Avanzados de Asistencia al Conductor).</p>
+                    <ul>
+                        <li>Software WinOLS y DaVinci</li>
+                        <li>Flasheo *Bench* y *Boot Mode*</li>
+                        <li>Codificación de Módulos (VAG, BMW)</li>
+                    </ul>
+                    <a href="#" class="btn" style="background-color: #0f3460;">Ver Detalles</a>
+                </article>
+
+                <article class="curso">
+                    <img src="https://cdn.pixabay.com/photo/2016/11/29/05/45/astronomy-1867616_1280.jpg" alt="Curso de Redes Multiplexadas y Ciberseguridad">
+                    <h3>Módulo 3: Redes Multiplexadas y Ciberseguridad</h3>
+                    <p>Dominio de protocolos CAN-FD, FlexRay y el diagnóstico de *Gateways*. Entendiendo la **seguridad del software vehicular**.</p>
+                    <ul>
+                        <li>Análisis de tráfico de datos con Osciloscopio</li>
+                        <li>Configuración de la red (Topología)</li>
+                        <li>Prevención de Inmovilización (IMMO)</li>
+                    </ul>
+                    <a href="#" class="btn" style="background-color: #0f3460;">Ver Detalles</a>
+                </article>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="carreras">
+            <h2>💼 Oportunidades Profesionales</h2>
+            <p>La especialización en mecatrónica abre puertas a roles de alta demanda en el mercado global.</p>
+            
+            <div class="grid-info">
+                <div class="carrera-card">
+                    <h3>Ingeniero de Diagnóstico OEM</h3>
+                    <p>Trabaja directamente con fabricantes de autos (OEM) en el desarrollo y validación de protocolos de diagnóstico.</p>
+                </div>
+                <div class="carrera-card">
+                    <h3>Técnico de Alto Voltaje Certificado</h3>
+                    <p>Especialista en mantenimiento y reparación de vehículos eléctricos, con certificaciones internacionales requeridas.</p>
+                </div>
+                <div class="carrera-card">
+                    <h3>Técnico en Programación y ADAS</h3>
+                    <p>Rol enfocado en la calibración de sistemas de asistencia (cámaras, radares) después de colisiones o reparaciones.</p>
+                </div>
+                <div class="carrera-card">
+                    <h3>Instructor Técnico y Consultor</h3>
+                    <p>Capacita a otros técnicos y talleres, ofreciendo asesoría especializada en fallas complejas y equipos de alto costo.</p>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1601004928157-128b07300cf9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Ingeniero automotriz trabajando" style="width:100%; height:400px; object-fit: cover; border-radius: 10px; margin-top: 40px; border: 3px solid #0f3460;">
+        </section>
+
+        <hr>
+
+        <section id="metodologia">
+            <h2>💡 Metodología Integrada EduTech</h2>
+            <p>Nuestro modelo combina la teoría de ingeniería con la práctica de taller, garantizando una curva de aprendizaje efectiva.</p>
+
+            <div class="grid-info">
+                <div class="carrera-card">
+                    <h3>Simuladores 3D Interactivos</h3>
+                    <p>Acceso a un entorno virtual para practicar inyección de fallas y mediciones sin riesgo de daño físico.</p>
+                </div>
+                <div class="carrera-card">
+                    <h3>Proyectos de Fin de Módulo</h3>
+                    <p>Cada especialización culmina con un proyecto real (ej. clonación de ECU de una marca específica) evaluado por un experto.</p>
+                </div>
+                <div class="carrera-card">
+                    <h3>Webinars y Clases en Vivo</h3>
+                    <p>Sesiones semanales con instructores para resolver dudas y debatir sobre las últimas novedades del sector.</p>
+                </div>
+            </div>
+            <a href="https://www.youtube.com/embed/5F2oG4h8k8M" target="_blank" class="btn" style="background-color: #8c9eff;">Ver Demo de Simulador 🖥️</a>
+        </section>
+
+        <hr>
+
+        <section id="faq">
+            <h2>❓ Preguntas Frecuentes (FAQ)</h2>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <strong>¿Se necesita experiencia previa en mecánica?</strong>
+                    <p class="faq-answer">Se requiere una base sólida en mecánica general o electricidad automotriz. Nuestros cursos son de nivel avanzado.</p>
+                </div>
+                <div class="faq-item">
+                    <strong>¿Qué tipo de certificación obtengo?</strong>
+                    <p class="faq-answer">Recibirás un diploma de "Especialista Certificado en [Módulo]" con validez internacional. Además, te preparamos para exámenes de terceros (ej. ASE).</p>
+                </div>
+                <div class="faq-item">
+                    <strong>¿El material está actualizado para vehículos eléctricos?</strong>
+                    <p class="faq-answer">Sí. El 60% de nuestro currículo está dedicado a las tecnologías de tren motriz híbrido y eléctrico, incluyendo la última generación de Tesla y BYD.</p>
+                </div>
+                <div class="faq-item">
+                    <strong>¿Ofrecen financiamiento para los cursos?</strong>
+                    <p class="faq-answer">Sí, contamos con planes de pago a 3, 6 y 12 meses sin intereses en la mayoría de nuestros programas. Consulta la sección de precios.</p>
+                </div>
+            </div>
+        </section>
+        
+        <hr>
+        
+        <section id="foro">
+            <h2>🌐 Comunidad y Soporte Técnico (Foro)</h2>
+            <p>Únete a miles de profesionales que comparten soluciones, diagramas y consejos de diagnóstico en nuestra comunidad privada.</p>
+            
+            <div class="grid-info">
+                <div class="carrera-card" style="border-left: 4px solid #e94560;">
+                    <h3>Casos Resueltos</h3>
+                    <p>Accede a nuestra base de datos con miles de fallas documentadas, desde problemas de CAN-BUS hasta fallas intermitentes de inyección.</p>
+                </div>
+                <div class="carrera-card" style="border-left: 4px solid #e94560;">
+                    <h3>Diagramas y Manuales</h3>
+                    <p>Descarga diagramas eléctricos en alta resolución para las principales marcas (GM, Ford, Toyota, VAG, etc.) y documentación técnica.</p>
+                </div>
+                <div class="carrera-card" style="border-left: 4px solid #e94560;">
+                    <h3>Soporte Directo de Expertos</h3>
+                    <p>Si tienes una falla crítica, puedes subir tu caso y uno de nuestros instructores te asistirá con un protocolo de diagnóstico.</p>
+                </div>
+            </div>
+            <a href="https://www.reddit.com/r/MechanicAdvice/" target="_blank" class="btn">Visita nuestro Foro Comunitario 💬</a>
+             <img src="https://images.unsplash.com/photo-1542152220-3b1a1a1b1a1b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Comunidad de técnicos automotrices" style="width:100%; height:400px; object-fit: cover; border-radius: 10px; margin-top: 40px; border: 3px solid #0f3460;">
+        </section>
+
+        <hr>
+
+        <section id="contacto">
+            <h2>📧 Contáctanos y Agenda tu Asesoría</h2>
+            <p>Llena el formulario para recibir una llamada de nuestro asesor académico y resolver cualquier duda sobre tu matrícula.</p>
+
+            <form>
+                <label for="nombre">Nombre Completo:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej. +52 55 XXXX XXXX" required>
+
+                <label for="correo">Correo Electrónico:</label>
+                <input type="email" id="correo" name="correo" placeholder="tuemail@ejemplo.com" required>
+
+                <label for="interes">Interés Principal:</label>
+                <select id="interes" name="interes">
+                    <option value="electromovilidad">Electromovilidad (Híbridos/EV)</option>
+                    <option value="programacion">Programación y ChipTuning</option>
+                    <option value="redes">Redes CAN y Electrónica</option>
+                    <option value="otro">Información General</option>
+                </select>
+
+                <div class="full-width">
+                    <label for="mensaje">Mensaje / Pregunta Específica:</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu consulta aquí..." required></textarea>
+                </div>
+                
+                <div class="full-width">
+                    <button type="submit" class="btn">Enviar Solicitud de Asesoría</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>☎️ Contacto Rápido: +52 55 1234 5678 | 📧 info@edutechautomotriz.com</p>
+        <p>© 2025 EduTech Automotriz. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
